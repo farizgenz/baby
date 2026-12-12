@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>👶 Menanti Adek Bayi</title><link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ffd6ec%22/><text x=%2250%22 y=%2272%22 font-size=%2262%22 text-anchor=%22middle%22>👶</text></svg>"><meta name="apple-mobile-web-app-capable" content="yes"><style>*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,system-ui,sans-serif;color:#7a2b57;background:linear-gradient(130deg,#ffe4f1,#ffd6ec,#dbeafe,#fef9c3,#ffe4f1);background-size:300% 300%;animation:flow 20s ease-in-out infinite;min-height:100dvh}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.wrap{max-width:860px;margin:0 auto;padding:26px 16px 60px}.hero{text-align:center;padding:22px 10px 6px}
+.baby-emoji{font-size:72px;display:inline-block;animation:floaty 3.5s ease-in-out infinite}
+h1{margin:8px 0 4px;font-size:clamp(1.9rem,7vw,3rem);color:#9d2468}.sub{color:#c04a8a}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(14px);border-radius:26px;padding:22px;margin:18px 0;box-shadow:0 14px 36px rgba(190,80,140,.18)}
+.card h2{margin:0 0 14px;color:#9d2468}.grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.box{flex:1;min-width:70px;background:rgba(255,255,255,.85);border-radius:20px;padding:16px 6px;text-align:center}
+.num{font-size:clamp(1.9rem,8vw,3rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.lab{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a06a8a;margin-top:6px;font-weight:700}
+.center{text-align:center}.bar{height:20px;background:rgba(255,255,255,.85);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.bar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#f9a8d4,#db2777,#7c3aed,#0284c7);transition:width 1s}
+label{display:block;font-weight:700;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border-radius:14px;border:1px solid #f3b8d4;background:#fff;font:inherit;color:#7a2b57}
+button{padding:13px 20px;border:none;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#f9a8d4,#db2777);color:#fff;box-shadow:0 8px 20px rgba(219,39,119,.35)}
+button.ghost{background:#fff;color:#db2777;border:2px solid #f9a8d4;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.item{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:rgba(255,255,255,.85);border-radius:16px;margin:8px 0}
+.item.done span{text-decoration:line-through;opacity:.55}.note{font-size:.92rem;color:#a06a8a}
+ul.tips{margin:0;padding-left:20px;line-height:1.75}footer{text-align:center;color:#c04a8a}
+.chip{display:inline-block;background:#fff;border:2px solid #f9a8d4;color:#9d2468;border-radius:999px;padding:8px 16px;margin:4px;font-weight:700}
+.chip.fav{background:linear-gradient(90deg,#f9a8d4,#db2777);color:#fff;border-color:transparent}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:48px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;box-shadow:none;padding:6px;font-size:1.15rem}
+.del{flex:0 0 auto;background:#fff;color:#db2777;border:2px solid #f9a8d4;box-shadow:none;padding:6px 12px}
+</style></head><body><div class="wrap"><div class="hero"><div class="baby-emoji">👶</div><h1 id="heroTitle">Menanti Adek Bayi 💕</h1><div class="sub">🌸 Sehat-sehat ya, Bunda &amp; Adek Bayi 🤍</div></div>
+<div class="card center"><h2>⏳ Countdown Lahiran</h2><div class="sub" id="weeksText"></div>
+<div class="grid" style="margin-top:14px">
+<div class="box"><div class="num" id="d" style="color:#db2777">0</div><div class="lab">Hari</div></div>
+<div class="box"><div class="num" id="h" style="color:#7c3aed">00</div><div class="lab">Jam</div></div>
+<div class="box"><div class="num" id="m" style="color:#0284c7">00</div><div class="lab">Menit</div></div>
+<div class="box"><div class="num" id="s" style="color:#059669">00</div><div class="lab">Detik</div></div></div>
+<div class="bar"><div id="progBar" style="width:0%"></div></div><div class="note" id="progText"></div><div class="note" id="hplText"></div></div>
+<div class="card center"><h2>🍓 Ukuran Adek Bayi Minggu Ini</h2><div style="font-size:64px" id="fruitEmoji">🍓</div><div class="sub" id="fruitText"></div>
+<div class="note">Perkiraan umum dari HPL — bukan pengganti pemeriksaan dokter/bidan ya.</div></div>
+<div class="card"><h2>🦶 Hasil Hitungan Tendangan</h2><div id="kickList"><div class="note">Belum ada catatan tendangan.</div></div></div>
+<div class="card"><h2>🎒 Persiapan Lahiran</h2><div id="checkList"></div><div class="note" id="checkProg"></div></div>
+<div class="card"><h2>💖 Ide Nama Bayi</h2><div id="nameList"></div></div>
+<div class="card"><h2>📔 Jurnal Kehamilan</h2><div id="journalList"></div></div>
+<div class="card"><h2>🌷 Tips Menanti Lahiran</h2><ul class="tips">
+<li>🧘‍♀️ Latihan napas dan jalan santai membantu tubuh siap melahirkan.</li>
+<li>🎒 Siapkan tas rumah sakit sejak minggu ke-36.</li>
+<li>📄 Siapkan KTP, KK, kartu BPJS/asuransi, dan buku KIA.</li>
+<li>🚗 Tentukan rute dan kendaraan ke rumah sakit/bidan.</li>
+<li>💧 Cukupi air minum dan istirahat.</li>
+<li>📞 Simpan nomor dokter/bidan di kontak favorit.</li>
+<li>⚠️ Segera ke fasilitas kesehatan bila perdarahan, ketuban rembes, nyeri hebat, atau gerakan bayi jauh berkurang.</li></ul></div>
+<footer>👶🍼 Dibuat dengan 💕 untuk menyambut Adek Bayi 🧸</footer></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>const firebaseConfig={apiKey:"AIzaSyAzNh9460FZRfBYheHeW7mFM4z-EWGbK-s",authDomain:"baby-cc768.firebaseapp.com",databaseURL:"https://baby-cc768-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"baby-cc768",storageBucket:"baby-cc768.firebasestorage.app",messagingSenderId:"122051179147",appId:"1:122051179147:web:cf6f38bd608c7c42205a8e"};
+firebase.initializeApp(firebaseConfig);
+const $=id=>document.getElementById(id);
+const esc=x=>String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let cfg={name:"Adek Bayi",hpl:"2027-03-15T08:00"};
+const FRUITS=[[4,"🌱","sebesar biji wijen"],[6,"🫘","sebesar kacang polong"],[8,"🍇","sebesar buah anggur"],[10,"🍓","sebesar stroberi"],[12,"🍋","sebesar jeruk nipis"],[14,"🍑","sebesar buah persik"],[16,"🥑","sebesar alpukat"],[18,"🫑","sebesar paprika"],[20,"🍌","sepanjang pisang"],[22,"🌽","sepanjang jagung"],[24,"🍆","sebesar terong"],[26,"🥬","sebesar selada"],[28,"🍆","sebesar terong besar"],[30,"🥥","sebesar kelapa"],[32,"🍍","sebesar nanas"],[34,"🍈","sebesar melon"],[36,"🥬","sebesar selada romaine"],[38,"🎃","sebesar labu kecil"],[40,"🍉","sebesar semangka kecil"]];
+function tick(){
+  let diff=new Date(cfg.hpl)-new Date();const lahir=diff<=0;if(diff<0)diff=0;
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  $("d").textContent=d;$("h").textContent=String(h).padStart(2,"0");$("m").textContent=String(m).padStart(2,"0");$("s").textContent=String(s).padStart(2,"0");
+  $("weeksText").textContent=lahir?"🎉👶 Sudah lahir! Selamat datang, "+cfg.name+" 💖":"🌸 "+Math.floor(d/7)+" minggu "+(d%7)+" hari lagi 🌸";
+  const total=280*864e5,lewat=total-diff,pct=Math.max(0,Math.min(100,lewat/total*100));
+  $("progBar").style.width=pct+"%";
+  const usiaHari=Math.max(0,Math.floor(lewat/864e5)),usiaMinggu=Math.floor(usiaHari/7);
+  $("progText").textContent="Usia kehamilan ± "+usiaMinggu+" minggu "+(usiaHari%7)+" hari ("+pct.toFixed(1).replace(".",",")+"% perjalanan)";
+  let f=FRUITS[0];for(const x of FRUITS)if(usiaMinggu>=x[0])f=x;
+  $("fruitEmoji").textContent=f[1];$("fruitText").textContent=cfg.name+" sekarang kira-kira "+f[2]+" "+f[1];
+  const t=new Date(cfg.hpl);
+  $("hplText").textContent=isNaN(t)?"":"HPL: "+t.toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+firebase.database().ref("babySite").on("value",snap=>{
+  const v=snap.val()||{};
+  if(v.settings)cfg={name:v.settings.name||cfg.name,hpl:v.settings.hpl||cfg.hpl};
+  $("heroTitle").textContent="Menanti "+cfg.name+" 💕";document.title="👶 Menanti "+cfg.name;tick();
+  const kicks=v.kicks?Object.values(v.kicks).sort((a,b)=>b.date.localeCompare(a.date)):[];
+  $("kickList").innerHTML=kicks.length?kicks.map(k=>'<div class="item"><span>🦶 <b>'+esc(k.count)+' tendangan</b> — '+new Date(k.date+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(k.note?"<br><small>"+esc(k.note)+"</small>":"")+'</span></div>').join(""):'<div class="note">Belum ada catatan tendangan.</div>';
+  const checks=v.checks?Object.values(v.checks).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)):[];
+  $("checkList").innerHTML=checks.length?checks.map(c=>'<div class="item'+(c.done?" done":"")+'"><span>'+(c.done?"✅ ":"⬜ ")+esc(c.t)+'</span></div>').join(""):'<div class="note">Belum ada daftar persiapan.</div>';
+  const done=checks.filter(c=>c.done).length;
+  $("checkProg").textContent=checks.length?"✅ "+done+" dari "+checks.length+" persiapan selesai":"";
+  const names=v.names?Object.values(v.names).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)):[];
+  $("nameList").innerHTML=names.length?names.map(n=>'<span class="chip'+(n.fav?" fav":"")+'">'+(n.fav?"⭐ ":"")+esc(n.t)+'</span>').join(""):'<div class="note">Belum ada ide nama.</div>';
+  const journal=v.journal?Object.values(v.journal).sort((a,b)=>b.at-a.at):[];
+  $("journalList").innerHTML=journal.length?journal.map(j=>'<div class="item"><span><small>'+new Date(j.at).toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+'</small><br>'+esc(j.text)+'</span></div>').join(""):'<div class="note">Belum ada jurnal.</div>';
+});
+tick();setInterval(tick,1000);
+</script></body></html>

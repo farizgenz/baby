@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "babySite": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'farizzen11@gmail.com'"
+    }
+  }
+}

@@ -76,7 +76,7 @@ firebase.database().ref("babySite").on("value",snap=>{
   const done=checks.filter(c=>c.done).length;
   $("checkProg").textContent=checks.length?"✅ "+done+" dari "+checks.length+" persiapan selesai":"";
   const names=v.names?Object.values(v.names).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)):[];
-  $("nameList").innerHTML=names.length?names.map(n=>'<span class="chip'+(n.fav?" fav":"")+'">'+(n.fav?"⭐ ":"")+esc(n.t)+'</span>').join(""):'<div class="note">Belum ada ide nama.</div>';
+  $("nameList").innerHTML=names.length?names.map(n=>'<div class="item"><span>'+(n.fav?"⭐ ":"💖 ")+'<b>'+esc(n.t)+'</b>'+(n.meaning?"<br><small>Artinya: "+esc(n.meaning)+"</small>":"")+'</span></div>').join(""):'<div class="note">Belum ada ide nama.</div>';
   const journal=v.journal?Object.values(v.journal).sort((a,b)=>b.at-a.at):[];
   $("journalList").innerHTML=journal.length?journal.map(j=>'<div class="item"><span><small>'+new Date(j.at).toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+'</small><br>'+esc(j.text)+'</span></div>').join(""):'<div class="note">Belum ada jurnal.</div>';
 });

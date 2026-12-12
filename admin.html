@@ -45,9 +45,12 @@ ul.tips{margin:0;padding-left:20px;line-height:1.75}footer{text-align:center;col
 <div class="row" style="margin-top:12px"><input id="newCheck" placeholder="Tambah keperluan…"><button id="addCheck" type="button" style="flex:0 0 auto">➕ Tambah</button></div></div>
 <div class="card"><h2>💖 Ide Nama Bayi</h2><div class="note">Ketuk nama untuk favorit ⭐, ✕ untuk hapus</div>
 <div id="nameList" style="margin-top:10px"></div>
-<div class="row" style="margin-top:12px"><input id="newName" placeholder="Tambah ide nama…"><button id="addName" type="button" style="flex:0 0 auto">➕ Tambah</button></div></div>
+<label>Ide nama</label><input id="newName" placeholder="Contoh: Kirana">
+<label>Arti nama</label><input id="newNameMeaning" placeholder="Contoh: cahaya yang indah">
+<div class="row" style="margin-top:12px"><button id="addName" type="button" style="flex:0 0 auto">➕ Tambah</button></div></div>
 <div class="card"><h2>📔 Jurnal Kehamilan</h2>
-<textarea id="journalText" rows="3" placeholder="Tulis momen hari ini…"></textarea>
+<label>Tanggal &amp; jam jurnal</label><input id="journalWhen" type="datetime-local">
+<label>Isi jurnal</label><textarea id="journalText" rows="3" placeholder="Tulis momen hari ini…"></textarea>
 <div class="row" style="margin-top:12px"><button id="addJournal" type="button">💾 Simpan Jurnal</button></div>
 <div id="journalList" style="margin-top:8px"></div></div>
 <div class="row"><button class="ghost" id="logoutBtn" type="button">Keluar</button></div>
@@ -67,6 +70,7 @@ auth.onAuthStateChanged(u=>{$("loginCard").hidden=!!u;$("panel").hidden=!u;if(u)
 let data={};
 function loadAll(){
   $("kickDate").value=new Date().toISOString().slice(0,10);
+  const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$("journalWhen").value=now.toISOString().slice(0,16);
   db.ref("babySite").on("value",snap=>{
     data=snap.val()||{};
     if(data.settings){$("inName").value=data.settings.name||"";$("inHpl").value=data.settings.hpl||"";}
@@ -82,7 +86,7 @@ function paint(){
   document.querySelectorAll("[data-check]").forEach(el=>el.onchange=()=>db.ref("babySite/checks/"+el.dataset.check+"/done").set(el.checked));
   document.querySelectorAll("[data-delcheck]").forEach(b=>b.onclick=()=>db.ref("babySite/checks/"+b.dataset.delcheck).remove());
   const names=data.names?Object.entries(data.names).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)):[];
-  $("nameList").innerHTML=names.map(([id,n])=>'<span class="chip'+(n.fav?" fav":"")+'" data-fav="'+id+'" style="cursor:pointer">'+(n.fav?"⭐ ":"")+esc(n.t)+'</span><button class="del" data-delname="'+id+'" type="button">✕</button>').join("");
+  $("nameList").innerHTML=names.map(([id,n])=>'<span class="chip'+(n.fav?" fav":"")+'" data-fav="'+id+'" style="cursor:pointer">'+(n.fav?"⭐ ":"")+esc(n.t)+(n.meaning?" — "+esc(n.meaning):"")+'</span><button class="del" data-delname="'+id+'" type="button">✕</button>').join("");
   document.querySelectorAll("[data-fav]").forEach(el=>el.onclick=()=>{const n=data.names[el.dataset.fav];db.ref("babySite/names/"+el.dataset.fav+"/fav").set(!n.fav);});
   document.querySelectorAll("[data-delname]").forEach(b=>b.onclick=()=>db.ref("babySite/names/"+b.dataset.delname).remove());
   const journal=data.journal?Object.entries(data.journal).sort((a,b)=>b[1].at-a[1].at):[];
@@ -102,7 +106,9 @@ $("addKick").onclick=async()=>{
 $("addCheck").onclick=async()=>{const v=$("newCheck").value.trim();if(!v)return;
   await db.ref("babySite/checks").push({t:v,done:false,createdAt:Date.now()});$("newCheck").value="";};
 $("addName").onclick=async()=>{const v=$("newName").value.trim();if(!v)return;
-  await db.ref("babySite/names").push({t:v,fav:false,createdAt:Date.now()});$("newName").value="";};
+  await db.ref("babySite/names").push({t:v,meaning:$("newNameMeaning").value.trim(),fav:false,createdAt:Date.now()});
+  $("newName").value="";$("newNameMeaning").value="";};
 $("addJournal").onclick=async()=>{const v=$("journalText").value.trim();if(!v)return;
-  await db.ref("babySite/journal").push({text:v,at:Date.now()});$("journalText").value="";};
+  const when=$("journalWhen").value?new Date($("journalWhen").value).getTime():Date.now();
+  await db.ref("babySite/journal").push({text:v,at:when});$("journalText").value="";};
 </script></body></html>

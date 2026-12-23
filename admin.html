@@ -23,7 +23,7 @@ ul.tips{margin:0;padding-left:20px;line-height:1.75}footer{text-align:center;col
 .pass-wrap{position:relative}.pass-wrap input{padding-right:48px}
 .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;box-shadow:none;padding:6px;font-size:1.15rem}
 .del{flex:0 0 auto;background:#fff;color:#db2777;border:2px solid #f9a8d4;box-shadow:none;padding:6px 12px}
-</style><style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style></head><body><div class="wrap"><div class="hero"><div class="baby-emoji">👶</div><h1>Admin Baby 💕</h1><div class="sub">Isi data di sini, tampil di web publik</div></div>
+</style><style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style></head><body><div class="wrap"><div class="hero"><div class="baby-emoji">👶</div><h1>Admin Baby 💕</h1><div class="sub">Isi data di sini, tampil di web publik</div></div><div id="barProfilBaby" style="display:flex;align-items:center;justify-content:space-between;margin:14px 0"><a href="./" title="Web publik Baby" aria-label="Web publik Baby" style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;text-decoration:none">👶</a><span id="slotProfilBaby"></span></div>
 <div class="card" id="loginCard"><h2>🔐 Login Admin</h2>
 <label>Email</label><input id="email" type="email" placeholder="email admin">
 <label>Password</label><div class="pass-wrap"><input id="pass" type="password" placeholder="password"><button class="eye" id="eye" type="button">👁️</button></div>
@@ -186,4 +186,4 @@ function pasang(){
 setInterval(pasang,700);
 })();
 </script>
-</body></html>
+<script>setInterval(function(){var b=document.getElementById("logoutBtn");var slot=document.getElementById("slotProfilBaby");if(b&&slot&&!slot.contains(b)){slot.appendChild(b.parentNode&&b.parentNode.tagName==="SPAN"?b.parentNode:b);}},700);</script></body></html>

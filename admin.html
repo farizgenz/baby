@@ -80,6 +80,9 @@ auth.onAuthStateChanged(u=>{$("loginCard").hidden=!!u;$("panel").hidden=!u;if(u)
 let data={};
 function loadAll(){
   $("kickDate").value=new Date().toISOString().slice(0,10);
+  const jamSekarang=()=>{const n=new Date();return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");};
+  window._jamSekarang=jamSekarang;
+  $("kontrolJamKontrol").value=jamSekarang();$("kontrolJam").value=jamSekarang();
   const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$("journalWhen").value=now.toISOString().slice(0,16);
   db.ref("babySite").on("value",snap=>{
     data=snap.val()||{};
@@ -127,7 +130,7 @@ $("addKontrol").onclick=async()=>{
   const isiKontrol={tanggal:$("kontrolTanggal").value,jam:$("kontrolJamKontrol").value,tempat:$("kontrolTempat").value.trim(),hasil:$("kontrolHasil").value.trim(),jadwalBerikut:$("kontrolBerikut").value,jamBerikut:$("kontrolJam").value,tempatBerikut:$("kontrolTempatBerikut").value.trim(),createdAt:Date.now()};
   if(window._editKontrol){await db.ref("babySite/kontrol/"+window._editKontrol).update(isiKontrol);window._editKontrol=null;$("addKontrol").textContent="💾 Simpan Kontrol";$("cancelEditKontrol").style.display="none";}
   else await db.ref("babySite/kontrol").push(isiKontrol);
-  $("kontrolJamKontrol").value="";$("kontrolTempat").value="";$("kontrolHasil").value="";$("kontrolBerikut").value="";$("kontrolJam").value="";$("kontrolTempatBerikut").value="";};
+  $("kontrolJamKontrol").value=window._jamSekarang();$("kontrolTempat").value="";$("kontrolHasil").value="";$("kontrolBerikut").value="";$("kontrolJam").value=window._jamSekarang();$("kontrolTempatBerikut").value="";};
 $("cancelEditKontrol").onclick=()=>{window._editKontrol=null;$("addKontrol").textContent="💾 Simpan Kontrol";$("cancelEditKontrol").style.display="none";["kontrolJamKontrol","kontrolTempat","kontrolHasil","kontrolBerikut","kontrolJam","kontrolTempatBerikut"].forEach(id=>$(id).value="");};
 $("addJournal").onclick=async()=>{const v=$("journalText").value.trim();if(!v)return;
   const when=$("journalWhen").value?new Date($("journalWhen").value).getTime():Date.now();

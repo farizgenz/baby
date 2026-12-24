@@ -50,12 +50,13 @@ ul.tips{margin:0;padding-left:20px;line-height:1.75}footer{text-align:center;col
 <div class="row" style="margin-top:12px"><button id="addName" type="button" style="flex:0 0 auto">➕ Tambah</button></div></div>
 <div class="card"><h2>🩺 Hasil &amp; Jadwal Kontrol</h2>
 <label>Tanggal kontrol</label><input id="kontrolTanggal" type="date">
+<label>Jam kontrol</label><input id="kontrolJamKontrol" type="time">
 <label>Tempat / dokter</label><input id="kontrolTempat" placeholder="Contoh: RS … / dr. …">
 <label>Hasil kontrol</label><textarea id="kontrolHasil" rows="3" placeholder="Contoh: USG sehat, berat janin …, detak jantung …"></textarea>
 <label>Jadwal kontrol berikutnya (tanggal)</label><input id="kontrolBerikut" type="date">
 <label>Jam kontrol berikutnya</label><input id="kontrolJam" type="time">
 <label>Tempat kontrol berikutnya</label><input id="kontrolTempatBerikut" placeholder="Contoh: RS …">
-<div class="row" style="margin-top:12px"><button id="addKontrol" type="button">💾 Simpan Kontrol</button></div>
+<div class="row" style="margin-top:12px"><button id="addKontrol" type="button">💾 Simpan Kontrol</button><button id="cancelEditKontrol" type="button" class="ghost" style="display:none">Batal Edit</button></div>
 <div id="kontrolList" style="margin-top:8px"></div></div>
 <div class="card"><h2>📔 Jurnal Kehamilan</h2>
 <label>Tanggal &amp; jam jurnal</label><input id="journalWhen" type="datetime-local">
@@ -101,7 +102,8 @@ function paint(){
   const journal=data.journal?Object.entries(data.journal).sort((a,b)=>b[1].at-a[1].at):[];
   $("journalList").innerHTML=journal.map(([id,j])=>'<div class="item"><span style="flex:1"><small>'+new Date(j.at).toLocaleString("id-ID")+'</small><br>'+esc(j.text)+'</span><button class="del" data-deljournal="'+id+'" type="button">✕</button></div>').join("");
   const kontrol=data.kontrol?Object.entries(data.kontrol).sort((a,b)=>(b[1].tanggal||"").localeCompare(a[1].tanggal||"")):[];
-  $("kontrolList").innerHTML=kontrol.map(([id,k])=>'<div class="item"><span style="flex:1"><b>🩺 '+esc(k.tanggal)+'</b>'+(k.tempat?" — "+esc(k.tempat):"")+(k.hasil?"<br><small>"+esc(k.hasil)+"</small>":"")+(k.jadwalBerikut?"<br><small>📅 Berikutnya: "+esc(k.jadwalBerikut)+(k.jamBerikut?" "+esc(k.jamBerikut):"")+"</small>":"")+'</span><button class="del" data-delkontrol="'+id+'" type="button">✕</button></div>').join("");
+  $("kontrolList").innerHTML=kontrol.map(([id,k])=>'<div class="item"><span style="flex:1"><b>🩺 '+esc(k.tanggal)+'</b>'+(k.tempat?" — "+esc(k.tempat):"")+(k.hasil?"<br><small>"+esc(k.hasil)+"</small>":"")+(k.jadwalBerikut?"<br><small>📅 Berikutnya: "+esc(k.jadwalBerikut)+(k.jamBerikut?" "+esc(k.jamBerikut):"")+"</small>":"")+'</span><button class="del" data-editkontrol="'+id+'" type="button" title="Edit">✏️</button><button class="del" data-delkontrol="'+id+'" type="button">✕</button></div>').join("");
+  document.querySelectorAll("[data-editkontrol]").forEach(b=>b.onclick=()=>{const k=data.kontrol[b.dataset.editkontrol];window._editKontrol=b.dataset.editkontrol;$("kontrolTanggal").value=k.tanggal||"";$("kontrolJamKontrol").value=k.jam||"";$("kontrolTempat").value=k.tempat||"";$("kontrolHasil").value=k.hasil||"";$("kontrolBerikut").value=k.jadwalBerikut||"";$("kontrolJam").value=k.jamBerikut||"";$("kontrolTempatBerikut").value=k.tempatBerikut||"";$("addKontrol").textContent="💾 Simpan Perubahan";$("cancelEditKontrol").style.display="";$("kontrolTanggal").scrollIntoView({behavior:"smooth",block:"center"});});
   document.querySelectorAll("[data-delkontrol]").forEach(b=>b.onclick=()=>db.ref("babySite/kontrol/"+b.dataset.delkontrol).remove());
   document.querySelectorAll("[data-deljournal]").forEach(b=>b.onclick=()=>db.ref("babySite/journal/"+b.dataset.deljournal).remove());
 }
@@ -122,8 +124,11 @@ $("addName").onclick=async()=>{const v=$("newName").value.trim();if(!v)return;
   $("newName").value="";$("newNameMeaning").value="";};
 $("addKontrol").onclick=async()=>{
   if(!$("kontrolTanggal").value)return;
-  await db.ref("babySite/kontrol").push({tanggal:$("kontrolTanggal").value,tempat:$("kontrolTempat").value.trim(),hasil:$("kontrolHasil").value.trim(),jadwalBerikut:$("kontrolBerikut").value,jamBerikut:$("kontrolJam").value,tempatBerikut:$("kontrolTempatBerikut").value.trim(),createdAt:Date.now()});
-  $("kontrolTempat").value="";$("kontrolHasil").value="";$("kontrolBerikut").value="";$("kontrolJam").value="";$("kontrolTempatBerikut").value="";};
+  const isiKontrol={tanggal:$("kontrolTanggal").value,jam:$("kontrolJamKontrol").value,tempat:$("kontrolTempat").value.trim(),hasil:$("kontrolHasil").value.trim(),jadwalBerikut:$("kontrolBerikut").value,jamBerikut:$("kontrolJam").value,tempatBerikut:$("kontrolTempatBerikut").value.trim(),createdAt:Date.now()};
+  if(window._editKontrol){await db.ref("babySite/kontrol/"+window._editKontrol).update(isiKontrol);window._editKontrol=null;$("addKontrol").textContent="💾 Simpan Kontrol";$("cancelEditKontrol").style.display="none";}
+  else await db.ref("babySite/kontrol").push(isiKontrol);
+  $("kontrolJamKontrol").value="";$("kontrolTempat").value="";$("kontrolHasil").value="";$("kontrolBerikut").value="";$("kontrolJam").value="";$("kontrolTempatBerikut").value="";};
+$("cancelEditKontrol").onclick=()=>{window._editKontrol=null;$("addKontrol").textContent="💾 Simpan Kontrol";$("cancelEditKontrol").style.display="none";["kontrolJamKontrol","kontrolTempat","kontrolHasil","kontrolBerikut","kontrolJam","kontrolTempatBerikut"].forEach(id=>$(id).value="");};
 $("addJournal").onclick=async()=>{const v=$("journalText").value.trim();if(!v)return;
   const when=$("journalWhen").value?new Date($("journalWhen").value).getTime():Date.now();
   await db.ref("babySite/journal").push({text:v,at:when});$("journalText").value="";};

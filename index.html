@@ -36,6 +36,7 @@ ul.tips{margin:0;padding-left:20px;line-height:1.75}footer{text-align:center;col
 <div class="card"><h2>🦶 Hasil Hitungan Tendangan</h2><div id="kickList"><div class="note">Belum ada catatan tendangan.</div></div></div>
 <div class="card"><h2>🎒 Persiapan Lahiran</h2><div id="checkList"></div><div class="note" id="checkProg"></div></div>
 <div class="card"><h2>💖 Ide Nama Bayi</h2><div id="nameList"></div></div>
+<div class="card"><h2>🩺 Hasil &amp; Jadwal Kontrol</h2><div id="kontrolList"><div class="note">Belum ada catatan kontrol.</div></div></div>
 <div class="card"><h2>📔 Jurnal Kehamilan</h2><div id="journalList"></div></div>
 <div class="card"><h2>🌷 Tips Menanti Lahiran</h2><ul class="tips">
 <li>🧘‍♀️ Latihan napas dan jalan santai membantu tubuh siap melahirkan.</li>
@@ -77,6 +78,9 @@ firebase.database().ref("babySite").on("value",snap=>{
   $("checkProg").textContent=checks.length?"✅ "+done+" dari "+checks.length+" persiapan selesai":"";
   const names=v.names?Object.values(v.names).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)):[];
   $("nameList").innerHTML=names.length?names.map(n=>'<div class="item"><span>'+(n.fav?"⭐ ":"💖 ")+'<b>'+esc(n.t)+'</b>'+(n.meaning?"<br><small>Artinya: "+esc(n.meaning)+"</small>":"")+'</span></div>').join(""):'<div class="note">Belum ada ide nama.</div>';
+  const kontrol=v.kontrol?Object.values(v.kontrol).sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||"")):[];
+  const fmtTgl=t=>t?new Date(t+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+  $("kontrolList").innerHTML=kontrol.length?kontrol.map(k=>'<div class="item"><span><b>🩺 Kontrol '+fmtTgl(k.tanggal)+'</b>'+(k.tempat?"<br><small>📍 "+esc(k.tempat)+"</small>":"")+(k.hasil?"<br>"+esc(k.hasil):"")+(k.jadwalBerikut?"<br><small>📅 Kontrol berikutnya: <b>"+fmtTgl(k.jadwalBerikut)+(k.jamBerikut?" pukul "+esc(k.jamBerikut):"")+"</b>"+(k.tempatBerikut?" di "+esc(k.tempatBerikut):"")+"</small>":"")+'</span></div>').join(""):'<div class="note">Belum ada catatan kontrol.</div>';
   const journal=v.journal?Object.values(v.journal).sort((a,b)=>b.at-a.at):[];
   $("journalList").innerHTML=journal.length?journal.map(j=>'<div class="item"><span><small>'+new Date(j.at).toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+'</small><br>'+esc(j.text)+'</span></div>').join(""):'<div class="note">Belum ada jurnal.</div>';
 });
